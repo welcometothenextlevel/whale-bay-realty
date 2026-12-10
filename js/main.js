@@ -297,6 +297,29 @@
     }
   }
 
+  /* ---------------- header shadow and photo parallax ---------------- */
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var heroBg = reduceMotion ? null : $(".hero-bg");
+  var parallax = reduceMotion ? [] : $$("[data-parallax] img");
+  var ticking = false;
+  var onScroll = function () {
+    ticking = false;
+    var y = window.pageYOffset || 0, vh = window.innerHeight;
+    doc.classList.toggle("scrolled", y > 8);
+    if (heroBg && y < vh * 1.5) heroBg.style.transform = "translate3d(0," + (y * 0.16).toFixed(1) + "px,0)";
+    parallax.forEach(function (img) {
+      var r = img.parentNode.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      img.style.transform = "translate3d(0," + (-90 * p).toFixed(1) + "px,0)";
+    });
+  };
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
   /* ---------------- reveal on scroll ---------------- */
   var reveals = $$(".reveal");
   var showAll = function () { reveals.forEach(function (el) { el.classList.add("in"); }); };

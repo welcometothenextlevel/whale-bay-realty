@@ -14,7 +14,24 @@ EMAIL = "[EMAIL]"
 LICENCE = "[QLD LICENCE NUMBER]"
 ABN = "35 746 434 179"
 TAGLINE = "Local Knowledge. Real Experience. Genuine Results."
-V = "1"  # bump to bust caches after CSS/JS changes
+V = "2"  # bump to bust caches after CSS/JS changes
+# Business name register (ASIC extract, 11 December 2026)
+HOLDER = "Trudy Michelle Leedham"
+REGISTERED = "6 November 2026"
+BASE = "Urangan QLD 4655"
+# Trudy's public profile with verified client reviews
+RMA = "https://www.ratemyagent.com.au/real-estate-agent/trudy-leedham-bz607/sales/overview"
+# Verified reviews on RateMyAgent, summarised in our own words (who, where, summary).
+# Only QUOTE below is verbatim. To show full wording, ask Trudy to share it from her profile.
+QUOTE = ("We have no hesitation in recommending her.", "Sellers, Christies Beach, South Australia")
+REVIEWS = [
+    ("Sellers", "Christies Beach, South Australia",
+     "Described Trudy as extremely experienced and helpful through the sale of their home. They pointed to her market knowledge and negotiating skills, and said any small problems were sorted out quickly."),
+    ("First home buyers", "Adelaide's southern suburbs",
+     "Found Trudy accommodating with their questions through what they called a daunting process. They valued her knowledge of the area, her negotiating on price, and that she arranged for them to meet the former owners and see the home again before settlement."),
+    ("Sellers", "South Australia",
+     "Appreciated being kept up to date throughout their sale, from open inspections to changes in a buyer's circumstances."),
+]
 
 SUBURBS = [
     ("Dundowran", "A semi-rural suburb on the western side of Hervey Bay, known for larger blocks and acreage between town and the coast."),
@@ -55,6 +72,7 @@ def icon(name, cls="ico"):
         "copy": '<rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-3a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/>',
         "chev-l": '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
         "chev-r": '<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
+        "ext": '<path d="M9 5.5H5.5v13h13V15M13 5.5h5.5V11M18.5 5.5 11 13"/>',
         "expand": '<path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/>',
     }[name]
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{p}</svg>'
@@ -96,9 +114,9 @@ def jsonld():
         "telephone": TEL,
         "email": EMAIL,
         "taxID": "ABN " + ABN,
-        "founder": {"@type": "Person", "name": "Trudy Leedham", "jobTitle": "Director and Licensed Real Estate Agent"},
-        "foundingDate": "2026",
-        "address": {"@type": "PostalAddress", "addressLocality": "Hervey Bay", "addressRegion": "QLD",
+        "founder": {"@type": "Person", "name": "Trudy Leedham", "jobTitle": "Director and Licensed Real Estate Agent", "sameAs": [RMA]},
+        "foundingDate": "2026-11-06",
+        "address": {"@type": "PostalAddress", "addressLocality": "Urangan", "addressRegion": "QLD",
                     "postalCode": "4655", "addressCountry": "AU"},
         "areaServed": [{"@type": "City", "name": "Hervey Bay, QLD"}]
                       + [{"@type": "Place", "name": f"{s}, QLD"} for s in SUBURB_NAMES]
@@ -116,7 +134,7 @@ def head(file, title, desc, extra=""):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0F2A44">
+<meta name="theme-color" content="#0A1F33">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Whale Bay Realty">
 <meta property="og:locale" content="en_AU">
@@ -146,12 +164,12 @@ def header(active):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html"><img src="img/logo.svg" alt="Whale Bay Realty home" width="318" height="64"></a>
+    <a class="brand" href="index.html"><img src="img/logo-white.svg" alt="Whale Bay Realty home" width="318" height="64"></a>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>{links}</ul>
       <div class="nav-extra">
         <a class="btn btn-gold" href="appraisal.html">Get a free appraisal</a>
-        <a class="btn btn-line" href="tel:{TEL}">{icon("phone")}Call {PHONE}</a>
+        <a class="btn btn-ghost-light" href="tel:{TEL}">{icon("phone")}Call {PHONE}</a>
       </div>
     </nav>
     <a class="header-phone" href="tel:{TEL}" aria-label="Call Trudy on {PHONE}">{icon("phone")}<span>{PHONE}</span></a>
@@ -198,7 +216,7 @@ def footer(scripts=""):
       </div>
       <div>
         <h2 class="footer-h">Service area</h2>
-        <p class="footer-area">{icon("pin")}<span>Hervey Bay and the Fraser Coast, Queensland</span></p>
+        <p class="footer-area">{icon("pin")}<span>Hervey Bay and the Fraser Coast, Queensland.<br>Based in {BASE}.</span></p>
       </div>
       <div>
         <h2 class="footer-h">Pages</h2>
@@ -207,7 +225,7 @@ def footer(scripts=""):
     </div>
     <div class="footer-legal">
       <p>Trudy Leedham, Licensed Real Estate Agent, Licence {LICENCE}</p>
-      <p>ABN {ABN}</p>
+      <p>Whale Bay Realty is a business name registered with ASIC, held by {HOLDER}. ABN {ABN}</p>
       <p>© 2026 Whale Bay Realty</p>
       <p class="credit">Website by <a href="https://nextdigitalevel.com">Next Digital Level</a></p>
     </div>
@@ -223,6 +241,37 @@ def footer(scripts=""):
 </html>
 """
 
+def reviews(tone="tone-sand"):
+    items = "".join(
+        f"""<li class="reveal"><p class="review-who">{who}<span>{where}</span></p><p>{text}</p></li>"""
+        for who, where, text in REVIEWS)
+    return f"""
+<section class="section reviews {tone}">
+  <div class="wrap">
+    <div class="reviews-top">
+      <div class="reviews-head reveal">
+        <h2>What Trudy's clients have said</h2>
+        <p>Verified client reviews from Trudy's years selling homes in Adelaide's southern suburbs, published on RateMyAgent.</p>
+      </div>
+      <blockquote class="big-quote reveal">
+        <p>&ldquo;{QUOTE[0][:-1]}.&rdquo;</p>
+        <footer>{QUOTE[1]}. Verified review on RateMyAgent.</footer>
+      </blockquote>
+    </div>
+    <ul class="review-list">{items}</ul>
+    <p class="reviews-source reveal"><span>Summarised from Trudy's verified reviews.</span> <a class="text-link" href="{RMA}" target="_blank" rel="noopener">Read them in full on RateMyAgent {icon("ext")}</a></p>
+  </div>
+</section>"""
+
+def registry():
+    rows = [("Business name", "Whale Bay Realty"),
+            ("Registered", f"With ASIC on {REGISTERED}"),
+            ("Business name holder", HOLDER),
+            ("ABN", ABN),
+            ("Based in", "Urangan, Hervey Bay QLD 4655"),
+            ("Agent licence", f"Queensland licence {LICENCE}")]
+    return '<dl class="registry">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows) + "</dl>"
+
 def page_head(h1, lead, crumb):
     return f"""
 <section class="page-head">
@@ -237,32 +286,31 @@ LISTINGS_JS = f'<script src="js/listings.js?v={V}" defer></script>\n'
 
 # ---------------------------------------------------------------- pages
 def index():
+    burbs = "".join(f'<li><a href="appraisal.html?suburb={s.replace(" ", "%20")}"><span>{s}</span>{icon("arrow")}</a></li>' for s in SUBURB_NAMES)
     body = f"""
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true">{pic("hb-island", "", "100vw", 1900, 814, lazy=False, small=900)}</div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1><span class="h1-a">Selling in Hervey Bay?</span> <span class="h1-b">Deal directly with the director.</span></h1>
       <p class="lead">Over 23 years of Australia wide sales, now working for Hervey Bay homeowners.</p>
-      <p class="signature">{TAGLINE}</p>
       <div class="btn-row">
         <a class="btn btn-gold btn-lg" href="appraisal.html">Get a free appraisal {icon("arrow")}</a>
-        <a class="btn btn-line btn-lg" href="tel:{TEL}">{icon("phone")}Call Trudy</a>
+        <a class="btn btn-ghost-light btn-lg" href="tel:{TEL}">{icon("phone")}Call Trudy on {PHONE}</a>
       </div>
+      <p class="signature">{TAGLINE}</p>
     </div>
     <figure class="hero-portrait">
-      <picture class="portrait-frame">
-        <source type="image/webp" srcset="img/trudy-520.webp 520w, img/trudy.webp 688w" sizes="(min-width: 900px) 40vw, 92vw">
-        <img src="img/trudy.jpg" width="688" height="860" alt="Trudy Leedham, director of Whale Bay Realty, smiling on the coast in a black blazer" fetchpriority="high" decoding="async" onerror="this.style.visibility='hidden'">
-      </picture>
-      <figcaption><strong>Trudy Leedham</strong><span>Director, Whale Bay Realty</span></figcaption>
+      <div class="portrait-wrap">
+        <picture class="portrait-frame">
+          <source type="image/webp" srcset="img/trudy-520.webp 520w, img/trudy.webp 688w" sizes="(min-width: 900px) 30vw, 78vw">
+          <img src="img/trudy.jpg" width="688" height="860" alt="Trudy Leedham, director of Whale Bay Realty, smiling on the coast in a black blazer" fetchpriority="high" decoding="async" onerror="this.style.visibility='hidden'">
+        </picture>
+      </div>
+      <figcaption><strong>Trudy Leedham</strong><span>Director and licensed real estate agent</span></figcaption>
     </figure>
   </div>
 </section>
-
-<div class="panorama">
-  {pic("hb-sunrise", "Sunrise over the wet sand and calm water of Hervey Bay at low tide", "100vw", 1800, 1013, small=900)}
-  <p class="photo-note">Sunrise, Hervey Bay</p>
-</div>
 
 <section class="section why">
   <div class="wrap why-grid">
@@ -271,33 +319,30 @@ def index():
       <p>A new agency in Hervey Bay, built on a long career in real estate. When you list with Whale Bay Realty, the person you meet at your appraisal is the person who sells your home.</p>
       <a class="text-link" href="about.html">Read Trudy's story {icon("arrow")}</a>
     </div>
-    <ol class="why-list">
+    <ul class="why-list">
       <li class="reveal">
-        <span class="num">01</span>
-        <div>
-          <h3>You deal with the director herself, start to finish.</h3>
-          <p>Trudy appraises your home, plans your marketing, runs your inspections and negotiates your sale. You always know who to call, and she always knows your home.</p>
-        </div>
+        <h3>You deal with the director herself, start to finish.</h3>
+        <p>Trudy appraises your home, plans your marketing, runs your inspections and negotiates your sale. You always know who to call, and she always knows your home.</p>
       </li>
       <li class="reveal">
-        <span class="num">02</span>
-        <div>
-          <h3>Over 23 years of sales across three states and territories.</h3>
-          <p>From Adelaide's southern suburbs to Darwin's waterfront marina homes, and now Hervey Bay. That experience across very different markets now works for Queensland sellers.</p>
-        </div>
+        <h3>Over 23 years of sales across three states and territories.</h3>
+        <p>From Adelaide's southern suburbs to Darwin's waterfront marina homes, and now Hervey Bay. That experience across very different markets now works for Queensland sellers.</p>
       </li>
       <li class="reveal">
-        <span class="num">03</span>
-        <div>
-          <h3>A boutique agency, so your home is never one of hundreds.</h3>
-          <p>Whale Bay Realty is deliberately small. Your home gets proper attention, a marketing plan made for it and regular, honest updates from the person selling it.</p>
-        </div>
+        <h3>A boutique agency, so your home is never one of hundreds.</h3>
+        <p>Whale Bay Realty is deliberately small. Your home gets proper attention, a marketing plan made for it and regular, honest updates from the person selling it.</p>
       </li>
-    </ol>
+    </ul>
   </div>
 </section>
 
-<section class="section featured tone-sand">
+<div class="panorama" data-parallax>
+  {pic("hb-sunrise", "Sunrise over the wet sand and calm water of Hervey Bay at low tide", "100vw", 1800, 1013, small=900)}
+  <p class="photo-note">Sunrise, Hervey Bay</p>
+</div>
+{reviews()}
+
+<section class="section featured">
   <div class="wrap">
     <div class="section-head reveal">
       <h2>On the market now</h2>
@@ -309,24 +354,35 @@ def index():
   </div>
 </section>
 
-<section class="section process">
+<section class="section process tone-sand">
   <div class="wrap">
     <div class="process-head reveal">
       <h2>How selling with Trudy works</h2>
       <p>Four clear stages, one point of contact. Trudy explains each step before it happens, so there are no surprises between the appraisal and settlement day.</p>
     </div>
-    {wave("wave-rule process-wave")}
     <ol class="steps">
-      <li class="reveal"><span class="step-ico">{icon("home")}</span><span class="step-no">Step 1</span><h3>Free appraisal</h3><p>Trudy visits your home, walks through it with you and gives you a realistic price guide based on recent local sales. No cost and no obligation.</p></li>
-      <li class="reveal"><span class="step-ico">{icon("clip")}</span><span class="step-no">Step 2</span><h3>Tailored marketing plan</h3><p>A plan built around your home and the buyers most likely to want it, with a clear timeline and budget you agree on before anything goes live.</p></li>
-      <li class="reveal"><span class="step-ico">{icon("chat")}</span><span class="step-no">Step 3</span><h3>Inspections and negotiation</h3><p>Trudy runs the inspections herself, follows up every interested buyer and negotiates firmly for the best price and terms.</p></li>
-      <li class="reveal"><span class="step-ico">{icon("key")}</span><span class="step-no">Step 4</span><h3>Sold and settled</h3><p>She stays with you through the contract, any conditions and settlement day, keeping you informed until the keys are handed over.</p></li>
+      <li class="reveal"><span class="step-no">Step 1</span><h3>Free appraisal</h3><p>Trudy visits your home, walks through it with you and gives you a realistic price guide based on recent local sales. No cost and no obligation.</p></li>
+      <li class="reveal"><span class="step-no">Step 2</span><h3>Tailored marketing plan</h3><p>A plan built around your home and the buyers most likely to want it, with a clear timeline and budget you agree on before anything goes live.</p></li>
+      <li class="reveal"><span class="step-no">Step 3</span><h3>Inspections and negotiation</h3><p>Trudy runs the inspections herself, follows up every interested buyer and negotiates firmly for the best price and terms.</p></li>
+      <li class="reveal"><span class="step-no">Step 4</span><h3>Sold and settled</h3><p>She stays with you through the contract, any conditions and settlement day, keeping you informed until the keys are handed over.</p></li>
     </ol>
-    <div class="process-cta reveal"><a class="btn btn-gold btn-lg" href="appraisal.html">Start with a free appraisal {icon("arrow")}</a></div>
+    <div class="process-cta reveal"><a class="btn btn-navy btn-lg" href="appraisal.html">Start with a free appraisal {icon("arrow")}</a></div>
   </div>
 </section>
 
-<section class="section meet tone-sand">
+<section class="section index">
+  <div class="wrap index-grid">
+    <div class="index-intro reveal">
+      <h2>Selling across Hervey Bay</h2>
+      <p>Whale Bay Realty is based in Urangan and works across Hervey Bay and the Fraser Coast. Choose your suburb to request a free appraisal from Trudy.</p>
+      <a class="text-link text-link-light" href="hervey-bay.html">Read the suburb guide {icon("arrow")}</a>
+      <figure class="index-photo">{pic("hb-wharf", "Looking out through the timber pylons under a pier at Hervey Bay at dusk", "(min-width: 900px) 36vw, 92vw", 1600, 1067, small=800)}<figcaption>Under the pier, Hervey Bay</figcaption></figure>
+    </div>
+    <ul class="index-list reveal">{burbs}</ul>
+  </div>
+</section>
+
+<section class="section meet">
   <div class="wrap meet-grid">
     <div class="meet-media reveal">
       {pic("hb-jetty", "A long timber jetty reaching out over the water at Hervey Bay under a soft evening sky", "(min-width: 900px) 34vw, 70vw", 1100, 1375, small=700, cls="meet-photo")}
@@ -370,7 +426,7 @@ def appraisal():
         <div>
           <p class="talk-title">Prefer to talk?</p>
           <p>Speak with Trudy directly.</p>
-          <a class="btn btn-navy" href="tel:{TEL}">{icon("phone")}Call Trudy on {PHONE}</a>
+          <a class="btn btn-ghost-light" href="tel:{TEL}">{icon("phone")}Call Trudy on {PHONE}</a>
         </div>
       </div>
     </div>
@@ -449,9 +505,9 @@ def appraisal():
   <div class="wrap">
     <h2 class="reveal">What happens after you send it</h2>
     <ol class="after-list">
-      <li class="reveal"><span class="num">01</span><p>Trudy contacts you personally to arrange a time that suits you.</p></li>
-      <li class="reveal"><span class="num">02</span><p>She visits your home, listens to your plans and looks at what makes it stand out.</p></li>
-      <li class="reveal"><span class="num">03</span><p>You receive an honest price guide and a clear picture of how she would market and sell it.</p></li>
+      <li class="reveal"><span class="num">1</span><p>Trudy contacts you personally to arrange a time that suits you.</p></li>
+      <li class="reveal"><span class="num">2</span><p>She visits your home, listens to your plans and looks at what makes it stand out.</p></li>
+      <li class="reveal"><span class="num">3</span><p>You receive an honest price guide and a clear picture of how she would market and sell it.</p></li>
     </ol>
   </div>
 </section>
@@ -494,14 +550,16 @@ def about():
       <p class="lead">Director of Whale Bay Realty and a licensed real estate agent with over 23 years of Australia wide sales.</p>
       <div class="btn-row">
         <a class="btn btn-gold btn-lg" href="appraisal.html">Book a free appraisal {icon("arrow")}</a>
-        <a class="btn btn-line btn-lg" href="tel:{TEL}">{icon("phone")}{PHONE}</a>
+        <a class="btn btn-ghost-light btn-lg" href="tel:{TEL}">{icon("phone")}{PHONE}</a>
       </div>
     </div>
     <figure class="about-portrait">
-      <picture class="portrait-frame">
-        <source type="image/webp" srcset="img/trudy-520.webp 520w, img/trudy.webp 688w" sizes="(min-width: 900px) 42vw, 92vw">
-        <img src="img/trudy.jpg" width="688" height="860" alt="Trudy Leedham, licensed real estate agent and director of Whale Bay Realty in Hervey Bay" fetchpriority="high" decoding="async" onerror="this.style.visibility='hidden'">
-      </picture>
+      <div class="portrait-wrap">
+        <picture class="portrait-frame">
+          <source type="image/webp" srcset="img/trudy-520.webp 520w, img/trudy.webp 688w" sizes="(min-width: 900px) 32vw, 78vw">
+          <img src="img/trudy.jpg" width="688" height="860" alt="Trudy Leedham, licensed real estate agent and director of Whale Bay Realty in Hervey Bay" fetchpriority="high" decoding="async" onerror="this.style.visibility='hidden'">
+        </picture>
+      </div>
     </figure>
   </div>
 </section>
@@ -510,9 +568,9 @@ def about():
   <div class="wrap story-grid">
     <div class="story-text">
       <h2 class="reveal">A long career, a new agency</h2>
-      <p class="reveal">Trudy Leedham has worked in real estate sales for over 23 years, in three different states and territories. Her career began in South Australia, selling homes in Adelaide's southern suburbs.</p>
+      <p class="reveal">Trudy Leedham has worked in real estate sales for over 23 years, in three different states and territories. Her career began in South Australia, selling homes in Adelaide's southern suburbs, including Christies Beach.</p>
       <p class="reveal">From there she moved to the Northern Territory and spent years with First National Real Estate O'Donoghues in Darwin. She sold everything from family homes and units to waterfront marina homes, in suburbs such as Cullen Bay, Stuart Park, Alawa and Anula.</p>
-      <p class="reveal">In late 2026 she chose Hervey Bay to open her own boutique agency, Whale Bay Realty. The reason is simple: she wanted to give local sellers a personal, director-led service, with the experience of a long career behind every sale. At Whale Bay Realty you deal with Trudy from the first conversation to settlement day.</p>
+      <p class="reveal">In late 2026 she chose Hervey Bay to open her own boutique agency, Whale Bay Realty, based in Urangan. The reason is simple: she wanted to give local sellers a personal, director-led service, with the experience of a long career behind every sale. At Whale Bay Realty you deal with Trudy from the first conversation to settlement day.</p>
     </div>
     <blockquote class="pull reveal">
       {mark_svg("pull-mark")}
@@ -526,17 +584,29 @@ def about():
   <div class="wrap">
     <h2 class="reveal">Trudy's path to Hervey Bay</h2>
     <ol class="timeline">
-      <li class="reveal"><span class="tl-dot" aria-hidden="true"></span><p class="tl-place">South Australia</p><h3>Adelaide's southern suburbs</h3><p>Where Trudy's sales career began, helping families buy and sell in Adelaide's south.</p></li>
+      <li class="reveal"><span class="tl-dot" aria-hidden="true"></span><p class="tl-place">South Australia</p><h3>Adelaide's southern suburbs</h3><p>Where Trudy's sales career began, helping families buy and sell in Adelaide's south, including Christies Beach.</p></li>
       <li class="reveal"><span class="tl-dot" aria-hidden="true"></span><p class="tl-place">Northern Territory</p><h3>First National Real Estate O'Donoghues, Darwin</h3><p>Family homes, units and waterfront marina homes in Cullen Bay, Stuart Park, Alawa, Anula and beyond.</p></li>
       <li class="reveal"><span class="tl-dot" aria-hidden="true"></span><p class="tl-place">Queensland</p><h3>Hervey Bay</h3><p>Trudy chose Hervey Bay and the Fraser Coast as the place to build her own agency.</p></li>
-      <li class="reveal tl-now"><span class="tl-dot" aria-hidden="true"></span><p class="tl-place">2026</p><h3>Whale Bay Realty</h3><p>A boutique, director-led agency for Hervey Bay homeowners, opened in late 2026.</p></li>
+      <li class="reveal tl-now"><span class="tl-dot" aria-hidden="true"></span><p class="tl-place">2026</p><h3>Whale Bay Realty</h3><p>A boutique, director-led agency for Hervey Bay homeowners, registered on {REGISTERED} and based in Urangan.</p></li>
     </ol>
   </div>
 </section>
 
-<div class="panorama panorama-short">
-  {pic("hb-island", "Dusk over the still water of Hervey Bay with a wooded island on the horizon", "100vw", 1900, 814, small=900)}
-  <p class="photo-note">Hervey Bay at dusk</p>
+{reviews("tone-white")}
+
+<section class="section details tone-sand">
+  <div class="wrap details-grid">
+    <div class="details-intro reveal">
+      <h2>A registered, accountable business</h2>
+      <p>Whale Bay Realty is a registered Australian business name, held personally by Trudy. When you sign with the agency, you know exactly who you are dealing with.</p>
+    </div>
+    <div class="reveal">{registry()}</div>
+  </div>
+</section>
+
+<div class="panorama panorama-short" data-parallax>
+  {pic("hb-jetty", "A long timber jetty reaching out over the water at Hervey Bay under a soft evening sky", "100vw", 1100, 1375, small=700)}
+  <p class="photo-note">The jetty, Hervey Bay</p>
 </div>
 {cta_band("Work with Trudy on your sale.", "Start with a free appraisal. Trudy will visit your home, talk through your plans and give you an honest price guide.")}"""
     return (head("about.html", "About Trudy Leedham | Real Estate Agent Hervey Bay | Whale Bay Realty",
@@ -588,10 +658,10 @@ def contact():
       <ul class="contact-list">
         <li><span class="cl-ico">{icon("phone")}</span><div><h2>Phone</h2><a href="tel:{TEL}">{PHONE}</a></div></li>
         <li><span class="cl-ico">{icon("mail")}</span><div><h2>Email</h2><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
-        <li><span class="cl-ico">{icon("pin")}</span><div><h2>Service area</h2><p>Hervey Bay and the Fraser Coast, Queensland 4655</p></div></li>
+        <li><span class="cl-ico">{icon("pin")}</span><div><h2>Based in</h2><p>Urangan, Hervey Bay QLD 4655. Trudy comes to you, anywhere in Hervey Bay and the Fraser Coast.</p></div></li>
       </ul>
       <div class="map">
-        <iframe title="Map of Hervey Bay, Queensland" src="https://www.google.com/maps?q=Hervey%20Bay%20QLD%204655&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <iframe title="Map of Urangan, Hervey Bay, Queensland" src="https://www.google.com/maps?q=Urangan%20QLD%204655&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </div>
     <div class="form-card">
@@ -637,9 +707,19 @@ def contact():
     </div>
   </div>
 </section>
+
+<section class="section details tone-sand">
+  <div class="wrap details-grid">
+    <div class="details-intro reveal">
+      <h2>Business details</h2>
+      <p>Whale Bay Realty is a registered Australian business name, held personally by Trudy Leedham.</p>
+    </div>
+    <div class="reveal">{registry()}</div>
+  </div>
+</section>
 {cta_band()}"""
     return (head("contact.html", "Contact Whale Bay Realty | Real Estate Agent Hervey Bay",
-                 "Contact Trudy Leedham at Whale Bay Realty, Hervey Bay. Call 0431 557 367 for a free property appraisal across Hervey Bay and the Fraser Coast.")
+                 "Contact Trudy Leedham at Whale Bay Realty, based in Urangan, Hervey Bay. Call 0431 557 367 for a free property appraisal across Hervey Bay and the Fraser Coast.")
             + header("contact.html") + body + footer())
 
 

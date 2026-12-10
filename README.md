@@ -35,7 +35,7 @@ Search all files for these and replace them:
 | Placeholder | Where | Notes |
 |---|---|---|
 | `[EMAIL]` | every page (header bar, footer, forms, JSON-LD) and `js/main.js` (`CONFIG.email`) | One find-and-replace across the project. The forms send to this address. |
-| `[QLD LICENCE NUMBER]` | footer of every page | Shown as "Trudy Leedham, Licensed Real Estate Agent, Licence …" |
+| `[QLD LICENCE NUMBER]` | footer of every page, plus the business details table on About and Contact | Shown as "Trudy Leedham, Licensed Real Estate Agent, Licence …" |
 | `[LISTING ADDRESS]` | `js/listings.js` | Street address |
 | `[PRICE]` | `js/listings.js` | Shown exactly as typed, e.g. "Offers over $650,000" |
 | `[BEDS]`, `[BATHS]`, `[CARS]` | `js/listings.js` | Numbers |
@@ -45,6 +45,27 @@ Search all files for these and replace them:
 
 If you change `_build/build.py` instead of the HTML, run `python3 _build/build.py` to regenerate the pages.
 The same placeholders are set at the top of that file.
+
+## Business details and client reviews
+
+**Business details** (footer, About, Contact, JSON-LD) come from the ASIC business name extract dated 11 December 2026:
+business name Whale Bay Realty, registered 6 November 2026, held by Trudy Michelle Leedham, ABN 35 746 434 179,
+principal place of business Urangan QLD 4655. They are set at the top of `_build/build.py`
+(`HOLDER`, `REGISTERED`, `BASE`, `ABN`).
+
+- The site says "based in Urangan" and shows a map of Urangan. **No street address is published.** The ASIC extract only
+  lists a street address for service of documents, which may be a home address. Add one only if Trudy asks for it.
+
+**Reviews** (home page and About) come from Trudy's public RateMyAgent profile, linked from the section:
+<https://www.ratemyagent.com.au/real-estate-agent/trudy-leedham-bz607/sales/overview>
+
+- The profile has three verified reviews, all from her years selling in Adelaide's southern suburbs.
+- The three cards are **summaries in our own words**, not quotes. Only the large pull quote is verbatim (seven words from
+  the Christies Beach sellers' review). No star ratings are shown or invented.
+- They live in `QUOTE` and `REVIEWS` at the top of `_build/build.py`. To show the full wording instead, Trudy can share
+  the reviews from her RateMyAgent account, or ask those clients for permission, then paste the text in there.
+- When she collects Hervey Bay reviews, add them the same way (who, where, text).
+- "Including Christies Beach" in the About page career text comes from that same profile. Check it with Trudy.
 
 ## Adding or changing a listing
 
@@ -85,7 +106,7 @@ can be added later in `js/main.js`.
 ## SEO
 
 - Unique title and meta description per page, one H1 per page.
-- `RealEstateAgent` JSON-LD on every page (name, founder, phone, email, ABN, areas served).
+- `RealEstateAgent` JSON-LD on every page (name, founder, phone, email, ABN, founding date, Urangan locality, areas served).
 - Open Graph and Twitter tags with `img/og-image.jpg`.
 - `sitemap.xml` and `robots.txt` use `https://welcometothenextlevel.github.io/whale-bay-realty/`.
   **When moving to a custom domain**, change `SITE` at the top of `_build/build.py` and run it, or find and replace the
