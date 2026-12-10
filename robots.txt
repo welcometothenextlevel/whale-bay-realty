@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://welcometothenextlevel.github.io/whale-bay-realty/sitemap.xml
