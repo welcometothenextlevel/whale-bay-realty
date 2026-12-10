@@ -62,8 +62,13 @@ principal place of business Urangan QLD 4655. They are set at the top of `_build
 - The profile has three verified reviews, all from her years selling in Adelaide's southern suburbs.
 - The three cards are **summaries in our own words**, not quotes. Only the large pull quote is verbatim (seven words from
   the Christies Beach sellers' review). No star ratings are shown or invented.
-- They live in `QUOTE` and `REVIEWS` at the top of `_build/build.py`. To show the full wording instead, Trudy can share
-  the reviews from her RateMyAgent account, or ask those clients for permission, then paste the text in there.
+- They live in `QUOTE` and `REVIEWS` at the top of `_build/build.py`.
+- **To show a client's full wording:** each entry in `REVIEWS` ends with an empty pair of triple quotes. Paste that
+  client's review between them (copied from the RateMyAgent profile, blank line between paragraphs) and run
+  `python3 _build/build.py`. The card then shows their words in quote marks instead of the summary, and once all three
+  are filled the note under the section changes from "Summarised from…" to "Verified reviews, as published on
+  RateMyAgent." The reviews were written by Trudy's clients and published on RateMyAgent, so it is Trudy who should
+  confirm she is happy to republish them (RateMyAgent also has its own share tools in her account).
 - When she collects Hervey Bay reviews, add them the same way (who, where, text).
 - "Including Christies Beach" in the About page career text comes from that same profile. Check it with Trudy.
 

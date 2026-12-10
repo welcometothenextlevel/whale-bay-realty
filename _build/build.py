@@ -4,7 +4,7 @@ Run:  python3 _build/build.py
 Shared parts (head, header, footer, mobile bar, JSON-LD) live here once, so
 every page stays consistent. Listings are NOT built here: edit js/listings.js.
 """
-import json, os
+import html, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://welcometothenextlevel.github.io/whale-bay-realty/"  # change when the custom domain is live
@@ -14,23 +14,29 @@ EMAIL = "[EMAIL]"
 LICENCE = "[QLD LICENCE NUMBER]"
 ABN = "35 746 434 179"
 TAGLINE = "Local Knowledge. Real Experience. Genuine Results."
-V = "2"  # bump to bust caches after CSS/JS changes
+V = "3"  # bump to bust caches after CSS/JS changes
 # Business name register (ASIC extract, 11 December 2026)
 HOLDER = "Trudy Michelle Leedham"
 REGISTERED = "6 November 2026"
 BASE = "Urangan QLD 4655"
 # Trudy's public profile with verified client reviews
 RMA = "https://www.ratemyagent.com.au/real-estate-agent/trudy-leedham-bz607/sales/overview"
-# Verified reviews on RateMyAgent, summarised in our own words (who, where, summary).
-# Only QUOTE below is verbatim. To show full wording, ask Trudy to share it from her profile.
+# Verified reviews on RateMyAgent: (who, where, summary, full wording).
+# The summaries are in our own words and only QUOTE is verbatim.
+# TO SHOW A CLIENT'S FULL WORDING: paste their review between the triple quotes of that entry
+# (leave a blank line between paragraphs), then run  python3 _build/build.py
+# The card then shows the client's words in quote marks instead of the summary.
 QUOTE = ("We have no hesitation in recommending her.", "Sellers, Christies Beach, South Australia")
 REVIEWS = [
     ("Sellers", "Christies Beach, South Australia",
-     "Described Trudy as extremely experienced and helpful through the sale of their home. They pointed to her market knowledge and negotiating skills, and said any small problems were sorted out quickly."),
+     "Described Trudy as extremely experienced and helpful through the sale of their home. They pointed to her market knowledge and negotiating skills, and said any small problems were sorted out quickly.",
+     """"""),
     ("First home buyers", "Adelaide's southern suburbs",
-     "Found Trudy accommodating with their questions through what they called a daunting process. They valued her knowledge of the area, her negotiating on price, and that she arranged for them to meet the former owners and see the home again before settlement."),
+     "Found Trudy accommodating with their questions through what they called a daunting process. They valued her knowledge of the area, her negotiating on price, and that she arranged for them to meet the former owners and see the home again before settlement.",
+     """"""),
     ("Sellers", "South Australia",
-     "Appreciated being kept up to date throughout their sale, from open inspections to changes in a buyer's circumstances."),
+     "Appreciated being kept up to date throughout their sale, from open inspections to changes in a buyer's circumstances.",
+     """"""),
 ]
 
 SUBURBS = [
@@ -242,9 +248,19 @@ def footer(scripts=""):
 """
 
 def reviews(tone="tone-sand"):
-    items = "".join(
-        f"""<li class="reveal"><p class="review-who">{who}<span>{where}</span></p><p>{text}</p></li>"""
-        for who, where, text in REVIEWS)
+    def card(who, where, summary, full):
+        paras = [html.escape(p.strip(), quote=False) for p in full.strip().split("\n\n") if p.strip()]
+        if paras:
+            paras[0] = "&ldquo;" + paras[0]
+            paras[-1] = paras[-1] + "&rdquo;"
+            body = '<blockquote class="review-full">' + "".join(f"<p>{p}</p>" for p in paras) + "</blockquote>"
+        else:
+            body = f"<p>{summary}</p>"
+        return f'<li class="reveal"><p class="review-who">{who}<span>{where}</span></p>{body}</li>'
+    items = "".join(card(*r) for r in REVIEWS)
+    all_full = all(r[3].strip() for r in REVIEWS)
+    note = "Verified reviews, as published on RateMyAgent." if all_full else "Summarised from Trudy's verified reviews."
+    link = "See them on RateMyAgent" if all_full else "Read them in full on RateMyAgent"
     return f"""
 <section class="section reviews {tone}">
   <div class="wrap">
@@ -259,7 +275,7 @@ def reviews(tone="tone-sand"):
       </blockquote>
     </div>
     <ul class="review-list">{items}</ul>
-    <p class="reviews-source reveal"><span>Summarised from Trudy's verified reviews.</span> <a class="text-link" href="{RMA}" target="_blank" rel="noopener">Read them in full on RateMyAgent {icon("ext")}</a></p>
+    <p class="reviews-source reveal"><span>{note}</span> <a class="text-link" href="{RMA}" target="_blank" rel="noopener">{link} {icon("ext")}</a></p>
   </div>
 </section>"""
 

@@ -239,6 +239,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .review-who { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.2; color: var(--navy); margin: 0 0 10px; }
 .review-who span { display: block; margin-top: 5px; font-family: var(--sans); font-size: .82rem; font-weight: 500; color: var(--muted); }
 .review-list li > p:last-child { color: var(--muted); margin: 0; }
+.review-full { margin: 0; color: var(--muted); }
+.review-full p { margin: 0 0 .8em; }
+.review-full p:last-child { margin: 0; }
 .reviews-source {
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px;
   margin: 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted);
